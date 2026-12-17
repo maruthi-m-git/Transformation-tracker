@@ -17,8 +17,20 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+      - run: sudo apt-get install -y imagemagick
       - run: npm install
       - run: npx cap add android
+      - name: Custom icon
+        run: |
+          convert -size 192x192 xc:'#0a0a0a' -fill none -stroke '#e11d2e' -strokewidth 12 -draw 'circle 96,96 96,34' -fill '#e11d2e' -stroke none -draw 'polygon 108,48 70,102 93,102 84,146 124,88 101,88' icon.png
+          R=android/app/src/main/res
+          rm -rf $R/mipmap-anydpi-v26
+          for p in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
+            d=${p%%:*}; s=${p##*:}
+            for n in ic_launcher ic_launcher_round ic_launcher_foreground; do
+              convert icon.png -resize ${s}x${s} $R/mipmap-$d/$n.png
+            done
+          done
       - run: npx cap sync android
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
       - run: cp android/app/build/outputs/apk/debug/app-debug.apk tracker.apk
