@@ -1,0 +1,108 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>28-Day Tracker</title>
+<style>
+:root{--bg:#f4f6f5;--c:#fff;--t:#15191c;--m:#6a7479;--a:#0f766e;--b:#dde3e1;--r:#c2410c;--g:#15803d}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1211;--c:#171d1c;--t:#e8eeec;--m:#8c9895;--a:#2dd4bf;--b:#27302e;--r:#fb923c;--g:#4ade80}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:15px/1.4 system-ui,sans-serif;padding:env(safe-area-inset-top) 0 calc(70px + env(safe-area-inset-bottom))}
+#app{max-width:560px;margin:auto;padding:0 14px}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 0}header b{font-size:19px}
+h2{font-size:17px;margin:18px 0 8px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:12px;margin-bottom:12px}
+label{display:block;font-size:12px;color:var(--m);margin:10px 0 3px}label:first-child{margin-top:0}
+input,textarea,select{width:100%;font:inherit;color:var(--t);background:var(--bg);border:1px solid var(--b);border-radius:8px;padding:9px}
+textarea{min-height:76px}
+button{font:inherit;color:var(--t);background:var(--c);border:1px solid var(--b);border-radius:8px;padding:8px 12px}
+button.on,header .on{background:var(--a);color:#fff;border-color:var(--a)}
+.pills{display:flex;gap:6px}.pills button{flex:1}
+.bar{height:6px;background:var(--b);border-radius:3px;margin:8px 0}.bar i{display:block;height:100%;background:var(--a);border-radius:3px}
+.hn{margin-top:12px;font-weight:600}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:5px}
+.bx{padding:8px 0;font-size:12px;color:var(--m)}.bx.on{background:var(--a);color:#fff;border-color:var(--a)}
+.ck{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--b);width:100%;text-align:left;background:none;border-radius:0;border-width:0 0 1px}
+.ck u{flex:none;width:22px;height:22px;border:2px solid var(--b);border-radius:6px;text-decoration:none;text-align:center;line-height:18px;color:#fff}.ck.on u{background:var(--a);border-color:var(--a)}
+.r{display:flex;gap:6px;margin:5px 0}.x{flex:none;color:var(--r)}
+.li{padding:5px 0;border-bottom:1px solid var(--b)}
+.add{width:100%;margin-top:8px;color:var(--a)}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sum div{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:10px}.sum small{color:var(--m);display:block;font-size:11px}.sum b{font-size:17px}.sum span{font-size:11px;color:var(--m)}
+.mr{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--b)}.mr>span{flex:1;min-width:0}.mr small{display:block;color:var(--m)}
+.earn{color:var(--g)}.spend{color:var(--r)}
+.g3{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:6px;margin:5px 0;align-items:center}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--c);border-top:1px solid var(--b);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;border-radius:0;background:none;padding:11px 0;color:var(--m)}nav .on{color:var(--a);background:none;font-weight:700}
+</style></head><body><div id="app"></div>
+<nav><button data-t="home">Start</button><button data-t="weeks">Weeks</button><button data-t="money">Money</button><button data-t="res">Results</button></nav>
+<script>
+const K='tt_v1',$=s=>document.querySelector(s),mk=a=>a.map((t,i)=>({id:'i'+i,t}));
+const def=()=>({start:'',base:{height:'',weight:'',waist:'',jaw:'',cigs:'',reasons:''},
+rules:['No smoking, no sugar - from day 1','16:8 eating window (no 7-day water fast)','Never miss twice in a row','Sprint only after a full warm-up','Paper trade only - no real money until the model holds up for 1-2 months','Max 1-2% of capital risked per trade','One new skin product at a time','Sleep 7-8 hours - it drives everything'],
+habits:mk(['No smoking','No sugar','3L water','Sleep 7-8 hrs','16:8 eating window','Posture routine (10 min)','Dead hangs (3 sets)','Steps goal (8-10k)','Workout / sprint (as planned)','Skincare AM + PM','2 deep-work blocks (45 min)','Meditate / breathing (10 min)','Journal + plan tomorrow','Stock project: 1 task','Read 20 pages']),
+weeks:[
+{t:'Week 1: Reset',g:'Nicotine + sugar out, baseline set, clean data, calm skin.',cp:mk(['Baseline photos + measurements done','Prediction target defined in writing','Data cleaned (splits, gaps)','Basic theory: trend, S/R, volume','Cleanser + moisturizer + SPF routine set','Phone out of bedroom (last 30 min)'])},
+{t:'Week 2: Build',g:'Strength, sprint habit, focus, features built.',cp:mk(['Strength 3x (squats, RDLs, lunges)','Sprints 2x (6 x 20-30 m)','Features: trend + momentum + volume','Social media: one 20-min slot/day','Weekly hair mask done','Beard trimmed + neckline cleaned'])},
+{t:'Week 3: Lean out',g:'Visible fat loss, honest model testing, sharper jaw.',cp:mk(['Calories 300-500 below maintenance','Sprints 2x (8 x 30 m) / hill sprints','Core work 4x (dead bug, plank, leg raise)','Time-split backtest incl. costs','Chin tucks 3x10 daily','Retinoid 2-3 nights (if tolerated)'])},
+{t:'Week 4: Lock in',g:'Paper trade, retest, and a plan for month 2.',cp:mk(['Upper body push + pull 2x','Paper-trade log kept daily','Live vs backtest results compared','Retest: height, weight, waist, photos','3 outfits chosen + hair styled','Month-2 goals written + first step scheduled'])}],
+chk:{},ww:['','','',''],nt:['','','',''],
+res:{rows:['Height','Weight','Waist','Skin (acne count / marks)','Resting mood / energy (1-10)','Cigarettes smoked','Backtest precision / win rate','Paper-trade result'].map(m=>({m,a:'',b:''})),worked:'',goals:''},
+money:[],cur:'$'});
+function load(){try{return{...def(),...JSON.parse(localStorage.getItem(K))}}catch(e){return def()}}
+function save(){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}}
+let D=load(),T='home',W=0,E=false;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const get=p=>p.split('.').reduce((o,k)=>o?.[k],D);
+function setP(p,v){const a=p.split('.');let o=D;for(let i=0;i<a.length-1;i++)o=o[a[i]];o[a[a.length-1]]=v;save()}
+const I=(p,ph='',ty='text',r='')=>`<input data-p="${p}" ${r} type="${ty}" placeholder="${ph}" value="${esc(get(p))}">`;
+const TA=(p,ph='')=>`<textarea data-p="${p}" placeholder="${ph}">${esc(get(p))}</textarea>`;
+const td=()=>new Date().toISOString().slice(0,10);
+const rowEd=(p,txt,del)=>E?`<div class="r">${I(p)}<button class="x" data-a="del:${del}">✕</button></div>`:`<div class="li">${esc(txt)}</div>`;
+const addB=(p,l)=>E?`<button class="add" data-a="add:${p}">+ ${l}</button>`:'';
+
+function home(){return`<h2>Day 1 baseline</h2><div class="card"><label>Date started</label>${I('start','','date')}
+${[['height','Height'],['weight','Weight'],['waist','Waist'],['jaw','Face width / jaw photo taken?'],['cigs','Cigarettes per day (before)']].map(([k,l])=>`<label>${l}</label>${I('base.'+k)}`).join('')}
+<label>My 3 reasons for doing this</label>${TA('base.reasons')}</div>
+<h2>Non-negotiables</h2><div class="card">${D.rules.map((r,i)=>rowEd('rules.'+i,r,'rules:'+i)).join('')}${addB('rules','Add rule')}</div>`}
+
+function weeks(){const w=D.weeks[W];let tot=0,done=0;
+const hb=D.habits.map((h,i)=>`<div class="hn">${E?`<div class="r">${I('habits.'+i+'.t')}<button class="x" data-a="del:habits:${i}">✕</button></div>`:esc(h.t)}</div><div class="days">${[0,1,2,3,4,5,6].map(d=>{const k=`h.${W}.${h.id}.${d}`,on=D.chk[k];tot++;if(on)done++;return`<button class="bx ${on?'on':''}" data-c="${k}">${W*7+d+1}</button>`}).join('')}</div>`).join('');
+const cb=w.cp.map((c,i)=>{const k=`c.${W}.${c.id}`,on=D.chk[k];tot++;if(on)done++;
+return E?`<div class="r">${I(`weeks.${W}.cp.${i}.t`)}<button class="x" data-a="del:weeks.${W}.cp:${i}">✕</button></div>`:`<button class="ck ${on?'on':''}" data-c="${k}"><u>${on?'✓':''}</u>${esc(c.t)}</button>`}).join('');
+return`<div class="pills">${D.weeks.map((x,i)=>`<button data-w="${i}" class="${i===W?'on':''}">Week ${i+1}</button>`).join('')}</div>
+${E?`<label>Title</label>${I(`weeks.${W}.t`)}<label>Goal</label>${I(`weeks.${W}.g`)}`:`<h2>${esc(w.t)}</h2><div style="color:var(--m)">${esc(w.g)}</div>`}
+<div class="bar"><i style="width:${tot?Math.round(done/tot*100):0}%"></i></div><small style="color:var(--m)">${done} of ${tot} done</small>
+<h2>Daily habits</h2><div class="card">${hb}${addB('habits','Add habit')}</div>
+<h2>This week's checkpoints</h2><div class="card">${cb}${addB(`weeks.${W}.cp`,'Add checkpoint')}</div>
+<div class="card"><label>Weight / waist this week</label>${I('ww.'+W)}<label>Wins & notes</label>${TA('nt.'+W)}</div>`}
+
+function tot(f){let e=0,s=0;D.money.forEach(x=>{if(!f(x))return;if(x.type==='earn')e+=+x.amt||0;else s+=+x.amt||0});return{e,s,n:e-s}}
+function money(){const c=D.cur,f=n=>(n<0?'-':'')+c+Math.abs(n).toFixed(2).replace(/\.00$/,''),ym=td().slice(0,7);
+const card=(l,t)=>`<div><small>${l}</small><b class="${t.n<0?'spend':'earn'}">${f(t.n)}</b><br><span>+${f(t.e)} / -${f(t.s)}</span></div>`;
+const list=D.money.map((x,i)=>[x,i]).sort((a,b)=>b[0].date.localeCompare(a[0].date)||b[1]-a[1]).map(([x,i])=>E?
+`<div class="card"><div class="form">${I(`money.${i}.date`,'','date')}<select data-p="money.${i}.type" data-r><option value="spend" ${x.type==='spend'?'selected':''}>Spent</option><option value="earn" ${x.type==='earn'?'selected':''}>Earned</option></select>${I(`money.${i}.cat`,'What for')}${I(`money.${i}.amt`,'Amount','number','data-r')}</div><button class="add" data-a="delm:${i}">Delete entry</button></div>`:
+`<div class="mr"><span>${esc(x.cat||(x.type==='earn'?'Earned':'Spent'))}<small>${esc(x.date)}</small></span><b class="${x.type}">${x.type==='earn'?'+':'-'}${f(+x.amt||0)}</b><button class="x" data-a="delm:${i}">✕</button></div>`).join('');
+return`<h2>Money</h2><div class="sum">${card('Today',tot(x=>x.date===td()))}${card('This month',tot(x=>x.date.slice(0,7)===ym))}${card('All time',tot(()=>true))}</div>
+<h2>Add entry</h2><div class="card"><div class="form"><select id="mt"><option value="spend">Spent</option><option value="earn">Earned</option></select><input id="ma" type="number" inputmode="decimal" placeholder="Amount"><input id="mc" placeholder="What for"><input id="md" type="date" value="${td()}"></div><button class="add" data-a="addm">Save entry</button></div>
+<div class="card"><label>Currency symbol</label>${I('cur','','text','data-r')}</div>
+<h2>History</h2>${list||'<div style="color:var(--m)">No entries yet. Add your first spend or earning above.</div>'}`}
+
+function res(){const rows=D.res.rows.map((r,i)=>`<div class="g3">${E?`<div class="r" style="margin:0">${I(`res.rows.${i}.m`)}<button class="x" data-a="del:res.rows:${i}">✕</button></div>`:`<span>${esc(r.m)}</span>`}${I(`res.rows.${i}.a`)}${I(`res.rows.${i}.b`)}</div>`).join('');
+return`<h2>Day 28 results</h2><div class="card"><div class="g3"><b>Measure</b><b>Day 1</b><b>Day 28</b></div>${rows}${addB('res.rows','Add measure')}</div>
+<div class="card"><label>What worked / what to change</label>${TA('res.worked')}<label>Month-2 top 3 goals</label>${TA('res.goals')}</div>
+<h2>Backup</h2><div class="card"><button class="add" data-a="exp" style="margin:0">Copy backup</button><button class="add" data-a="imp">Restore from backup</button><button class="add x" data-a="reset">Erase everything</button></div>`}
+
+function render(){$('#app').innerHTML=`<header><b>28-Day Tracker</b><button data-a="edit" class="${E?'on':''}">${E?'Done':'Edit'}</button></header>`+({home,weeks,money,res}[T])();
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===T))}
+function act(a){const[k,p,i]=a.split(':');
+if(k==='edit')E=!E;
+else if(k==='add')get(p).push(p==='rules'?'New rule':p==='res.rows'?{m:'New measure',a:'',b:''}:{id:'n'+Date.now(),t:'New item'});
+else if(k==='del')get(p).splice(+i,1);
+else if(k==='delm'){if(confirm('Delete this entry?'))D.money.splice(+p,1)}
+else if(k==='addm'){const v=+$('#ma').value;if(!v){alert('Enter an amount');return}D.money.push({type:$('#mt').value,amt:v,cat:$('#mc').value.trim(),date:$('#md').value||td()})}
+else if(k==='exp'){try{navigator.clipboard.writeText(JSON.stringify(D));alert('Backup copied. Paste it somewhere safe.')}catch(e){prompt('Copy this backup',JSON.stringify(D))}}
+else if(k==='imp'){const s=prompt('Paste your backup');if(s)try{D={...def(),...JSON.parse(s)}}catch(e){alert('That backup is not valid')}}
+else if(k==='reset'){if(confirm('Erase all data?'))D=def()}
+save()}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-c],[data-a],[data-t],[data-w]');if(!el)return;const d=el.dataset;
+if(d.c){D.chk[d.c]=!D.chk[d.c];save()}else if(d.t){T=d.t;scrollTo(0,0)}else if(d.w!==undefined)W=+d.w;else act(d.a);render()});
+document.addEventListener('input',e=>{const p=e.target.dataset.p;if(p)setP(p,e.target.value)});
+document.addEventListener('change',e=>{if(e.target.dataset.r!==undefined)render()});
+render();
+</script></body></html>
